@@ -7,3 +7,17 @@ secrets.toml
 
 DATA/users.txt
 secrets.toml
+
+# Ignore database files
+DATA/app.db
+*.db
+*.sqlite
+*.sqlite3
+
+# Ignore Python cache
+__pycache__/
+*.pyc
+
+# Ignore virtual environments
+venv/
+.venv/
