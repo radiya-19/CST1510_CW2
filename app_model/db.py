@@ -1,13 +1,10 @@
 import sqlite3
 from pathlib import Path
 
-def connect_database(db_path=None):
-    """Connect to the specified SQLite database."""
+DB_PATH = Path(__file__).parent.parent / "DATA" / "app.db"
 
-    if db_path is None:
-        db_path = Path(__file__).resolve().parent.parent / "database.db"
 
-    connection = sqlite3.connect(str(db_path))
-    connection.row_factory = sqlite3.Row
-
-    return connection
+def connect_database(path=DB_PATH):
+    """Open the database file (it is created if it does not exist) and return the connection."""
+    path.parent.mkdir(exist_ok=True)
+    return sqlite3.connect(path)
